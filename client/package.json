@@ -1,0 +1,21 @@
+{
+  "name": "eip7702-multiwallet",
+  "version": "1.0.0",
+  "description": "Manage 10 wallets via single session key using EIP-7702",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "deploy": "ts-node scripts/deployDelegate.ts",
+    "authorize": "ts-node scripts/authorizeWallets.ts",
+    "batch": "ts-node scripts/batchExecute.ts"
+  },
+  "dependencies": {
+    "viem": "^2.21.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "ts-node": "^10.9.2",
+    "@types/node": "^22.5.0"
+  }
+}

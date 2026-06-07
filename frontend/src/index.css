@@ -1,0 +1,14 @@
+/* Minimal reset — full styles in App.css */
+body {
+  margin: 0;
+  background: #0d0d12;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  min-height: 100vh;
+  display: block;
+}
