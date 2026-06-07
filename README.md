@@ -1,66 +1,51 @@
-## Foundry
+# EIP-7702 UniversalDelegate
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+Singleton delegate contract for EOA accounts via [EIP-7702](https://eips.ethereum.org/EIPS/eip-7702).
 
-Foundry consists of:
+Deploy once. EOAs authorize this contract via type-0x04 transactions and gain:
+- **Batch execution** — atomic multi-call with full revert
+- **Session keys** — time-limited delegation with EIP-712 signatures
+- **Gas sponsorship** — relayers pay gas, sponsors sign off-chain
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Deploy
 
-## Documentation
+```bash
+forge install
+cp .env.example .env
+# Edit .env with your PRIVATE_KEY and SEPOLIA_RPC
+forge script script/Deploy.s.sol --rpc-url $SEPOLIA_RPC --broadcast
+```
 
-https://book.getfoundry.sh/
+## Contract (Sepolia)
+
+`0x44fde9677df9bed2cc139db800be691f8020a1fc`
 
 ## Usage
 
-### Build
+```solidity
+// EOA signs EIP-7702 authorization (type 0x04) setting delegate = contract address
+// Then batch-execute:
+delegate.executeBatch(calls);
 
-```shell
-$ forge build
+// Or add a session key:
+delegate.addSessionKey(sessionKey, 30 days);
+
+// Session key executes with EIP-712 signature:
+delegate.executeWithSessionKey(sessionKey, nonce, calls, signature);
 ```
 
-### Test
+## Features
 
-```shell
-$ forge test
-```
+| Feature | Description |
+|---|---|
+| Batch execution | Atomic multi-call with revert-bubbling |
+| Session keys | EIP-712 typed signatures, max duration cap |
+| Gas sponsorship | EIP-712 sponsor signature validation |
+| Pause/unpause | Emergency circuit breaker |
+| Fund recovery | Owner can recover stuck ETH |
+| ERC-7201 storage | Namespaced layout (proxy-safe) |
+| Ownership transfer | Rotate deployer key |
 
-### Format
+## License
 
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+MIT

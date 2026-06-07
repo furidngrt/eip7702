@@ -1,4 +1,4 @@
-# Compiler output
+# Compiler
 out/
 cache/
 broadcast/
@@ -18,9 +18,6 @@ lib/
 # OS
 .DS_Store
 Thumbs.db
-
-# Build
-frontend/dist/
 
 # Temp
 tmp/
